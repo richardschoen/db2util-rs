@@ -1,13 +1,16 @@
 
-# RUST version of db2util query utility for IBM i
+# Rust version of db2util query utility for IBM i
 IBM delivered a running version of RUST today. (12/24/2026).   
+
+Rust install instructions here:
+https://github.com/richardschoen/howtostuff/blob/master/install_rust_ibmi.md
 
 I vibe coded a version of db2util https://github.com/IBM-Labs/ibmi-db2util 
 as an example of using RUST for something useful since it has minimal dependencies other than libdb400.
 
 Quick build:
 - Clone the repo to an IFS directory
-- Make sure RUST is loaded on IBM i
+- Make sure Rust is loaded on IBM i
 - Run following commands to built the app
 ```
 cd db2util-rs
@@ -20,7 +23,7 @@ db2util-rs -o json "select * from qiws.qcustcdt"
 ```
 See the resulting JSON. It works !
 
-## Which binaries are needed to run my RUST app
+## Which binaries are needed to run my Rust app
 If you're curious about which PASE libraries are needed for your binary to execute, run this against your binary:
 ```
 dump -X64 -H ./db2util-rs
