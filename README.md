@@ -20,6 +20,32 @@ db2util-rs -o json "select * from qiws.qcustcdt"
 ```
 See the resulting JSON. It works !
 
+## Which binaries are needed to run my RUST app
+If you're curious about which PASE libraries are needed for your binary to execute, run this against your binary:
+```
+dump -X64 -H ./db2util-rs
+```
+
+I got back this info:
+```
+      ***Loader Section***
+                      Loader Header Information
+VERSION#         #SYMtableENT     #RELOCent        LENidSTR
+0x00000001       0x0000006d       0x00000c1f       0x000000c8
+
+#IMPfilID        OFFidSTR         LENstrTBL        OFFstrTBL
+0x00000005       0x0000cc60       0x00000668       0x0000cd28
+
+
+                        ***Import File Strings***
+INDEX  PATH                          BASE                MEMBER
+0      /QOpenSys/pkgs/lib:/QOpenSys/usr/lib:/QOpenSys/pkgs/lib/rustlib/powerpc64-ibm-os400-pase/lib:/usr/lib:/lib
+1                                    libc.a              shr_64.o
+2                                    libpthread.a        shr_xpg5_64.o
+3                                    libunwind.so.1      shr_64.o
+4                                    libdb400.a          shr_64.o
+```
+
 # db2util-rs 0.2.4 — direct Rust FFI
 Rust implementation of the IBM i PASE `db2util` command-line interface. It connects to the local Db2 for i engine using `libdb400.a`, the same native CLI library used by IBM's original C utility. No Java, Python, ODBC driver, JDBC, REST service, TCP database listener or child `db2util` command is involved.
 
