@@ -1,0 +1,15 @@
+[package]
+name = "db2util-rs"
+version = "0.2.4"
+edition = "2021"
+rust-version = "1.84"
+build = "build.rs"
+description = "Native IBM i PASE SQL command-line utility"
+
+[features]
+default = ["native"]
+native = []
+
+[[bin]]
+name = "db2util-rs"
+path = "src/main.rs"
